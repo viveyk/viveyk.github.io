@@ -3,12 +3,24 @@ html {
   font-family: sans-serif;
 }
 
+html.dark {
+  background-color: #1A1A2E;
+  color: #fff;
+}
+
 body {
   margin: 0 auto;
   width: 100%;
   max-width: 80ch;
   padding: 1rem;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
 }
 
 * {
@@ -20,37 +32,28 @@ h1 {
   font-size: 2.5rem;
 }
 
-html.dark {
-  background-color: #0d0950;
-  color: #fff;
-}
-
-.dark .menu {
-  background-color: #fff;
-  color: #000;
-}
-
-.dark .nav-links a:hover,
-.dark .nav-links a:focus {
-  color: #0d0950;
-}
-
-.dark .nav-links a {
-  color: #fff;
+a {
+  color: black;
 }
 
 .dark a {
-  color: #ff9776;
+  color: #fff;
 }
 
 /* nav styles */
 .menu {
-  background-color: #0d0950;
+  background-color: #1A1A2E;
   border: none;
   color: #fff;
   font-size: 1.2rem;
   font-weight: bold;
   padding: 5px 10px;
+  margin-top: 10px;
+}
+
+.dark .menu {
+  background-color: #fff;
+  color: #000;
 }
 
 .nav-links {
@@ -66,22 +69,31 @@ html.dark {
   text-decoration: none;
   font-size: 1.2rem;
   font-weight: bold;
-  text-transform: uppercase;
-  color: #0d0950;
+  color: #1A1A2E;
+}
+
+.dark .nav-links a {
+  color: #fff;
 }
 
 .nav-links a:hover,
 .nav-links a:focus {
-  background-color: #ff9776;
+  background-color: #1A1A2E;
+  color: #fff;
+}
+
+.dark .nav-links a:hover,
+.dark .nav-links a:focus {
+  background-color: #fff;
+  color: #1A1A2E;
 }
 
 :has(.menu[aria-expanded="true"]) .nav-links {
   display: unset;
 }
-
+/* On big screens */
 @media screen and (min-width: 636px) {
   .nav-links {
-    margin-left: 5em;
     display: block;
     position: static;
     width: auto;
@@ -96,4 +108,18 @@ html.dark {
   .menu {
     display: none;
   }
+}
+
+.greet { 
+  border: none; 
+  color: #fff; 
+  background-color: #0d0950; 
+  padding: 5px 10px;
+}
+
+.dark .greet { border: none;
+  border: none; 
+  color: #0d0950; 
+  background-color: #fff; 
+  padding: 5px 10px;
 }

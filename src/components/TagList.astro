@@ -1,0 +1,36 @@
+---
+const { tags } = Astro.props
+---
+<div class="tags">
+    {tags.map((tag: string) => (
+      <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>
+    ))}
+</div>
+
+<style>
+  a {
+    color: black;
+  }
+
+  :global(.dark) a {
+    color: white;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    margin: 0.25em;
+    border: dotted 1px black;
+    border-radius: .5em;
+    padding: .25em .5em;
+  }
+  :global(.dark) .tag {
+    margin: 0.25em;
+    border: dotted 1px white;
+    border-radius: .5em;
+    padding: .25em .5em;
+  }
+</style>

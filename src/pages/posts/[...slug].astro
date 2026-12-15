@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import MarkdownPostLayout from '../../layouts/MarkdownPostLayout.astro';
 
+// This file creates a page for every blog post
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map(post => ({
