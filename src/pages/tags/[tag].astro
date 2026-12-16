@@ -25,7 +25,5 @@ const { posts } = Astro.props;
 ---
 <BaseLayout pageTitle={tag}>
   <p>Posts tagged with {tag}</p>
-  <ul>
-   {posts.map((post) => <BlogPost url={`/posts/${post.id}/`} title={post.data.title}/>)}
-  </ul>
+  {posts.map((post) => <BlogPost post={post}/>)}
 </BaseLayout>

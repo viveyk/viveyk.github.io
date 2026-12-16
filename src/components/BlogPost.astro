@@ -1,4 +1,15 @@
 ---
-const { url, title } = Astro.props
+const { post } = Astro.props
+const { title, description, pubDate } = post.data
 ---
-<li><a href={url}>{title}</a></li>
+<div class="blog">
+    <a href={`/posts/${post.id}/`}>{title}</a>
+    <div>{pubDate.toLocaleDateString()}</div>
+    <div>{description}</div>
+</div>
+
+<style>
+    .blog {
+        padding-bottom: 20px;
+    }
+</style>

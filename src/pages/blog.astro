@@ -9,11 +9,9 @@ const allPosts = await getCollection("blog");
 
 <BaseLayout pageTitle={pageTitle}>
     <p>This is where I'll make blog posts</p>
-    <ul>
     {
       allPosts.map((post) => (
-        <BlogPost url={`/posts/${post.id}/`} title={post.data.title} />
+        <BlogPost post={post} />
       ))
     }
-  </ul>
 </BaseLayout>
