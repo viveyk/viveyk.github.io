@@ -1,7 +1,13 @@
 ---
+import type { ImageMetadata } from 'astro'; // This is needed for the Image to not error
 import BaseLayout from './BaseLayout.astro';
 import TagList from '../components/TagList.astro';
+import { Image } from 'astro:assets';
+
 const { frontmatter } = Astro.props;
+// Dynamically importing images
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/*.{png,webp}')
+if (!images[frontmatter.image.url]) throw new Error(`"${frontmatter.image.url}" does not exist in glob: "/src/assets/images/*.{png,webp}"`);
 ---
 <BaseLayout pageTitle={frontmatter.title}>
     <p><em>{frontmatter.description}</em></p>
@@ -9,9 +15,17 @@ const { frontmatter } = Astro.props;
     
     <p>Written by {frontmatter.author}</p>
 
-    <img src={frontmatter.image.url} width="100%" alt={frontmatter.image.alt} />
-    
+    <Image src={images[frontmatter.image.url]()} alt={frontmatter.image.alt} />
+
     <TagList tags={frontmatter.tags}/>
     
     <slot />
 </BaseLayout>
+
+{/*Using CSS styles because I couldn't figure out Image resizing*/}
+<style>
+    img {
+        width: 100%;
+        height: auto;
+    }
+</style>

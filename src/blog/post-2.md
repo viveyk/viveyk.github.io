@@ -4,7 +4,7 @@ author: Vivek Dixit
 description: "...and why I hate it."
 image:
     url: "/src/assets/images/name.png"
-    alt: "The Astro logo on a dark background with a purple gradient arc."
+    alt: "Vivek with many pronunciations and scribbling"
 pubDate: 2026-12-17
 tags: ["name"]
 ---

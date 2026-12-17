@@ -4,7 +4,7 @@ pubDate: 2026-12-17
 description: 'This is the first post on my new Astro website.'
 author: 'Vivek Dixit'
 image:
-    url: 'https://docs.astro.build/assets/rose.webp'
+    url: '/src/assets/images/rose.webp'
     alt: 'The Astro logo on a dark background with a pink glow.'
 tags: ["astro"]
 ---
